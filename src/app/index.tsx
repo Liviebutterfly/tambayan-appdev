@@ -10,11 +10,13 @@ import FreedomWallModal from '../components/FreedomWallModal';
 import LeavePostModal from '../components/LeavePostModal';
 import MemoryMapView from '../components/MemoryMapView';
 import Profile from '../components/Profile';
+import Chat from '../components/Chat';
 
-type TabKey = 'map' | 'profile';
+type TabKey = 'map' | 'chat' | 'profile';
 
 const tabs: Array<{ key: TabKey; label: string }> = [
   { key: 'map', label: 'Map' },
+  { key: 'chat', label: 'Chat' },
   { key: 'profile', label: 'Profile' },
 ];
 
@@ -292,6 +294,8 @@ export default function HomeScreen() {
     <SafeAreaView style={styles.container}>
       {activeTab === 'profile' ? (
         <Profile userId={userId!} email={email} onLogout={handleLogout} onOpenMemoryMap={() => openMemories('profile')} />
+      ) : activeTab === 'chat' ? (
+        <Chat userId={userId!} />
       ) : (
         <View style={styles.mapScreen}>
           <WebView
